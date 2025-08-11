@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Giỏ hàng</h2>
+<form method="post" action="{{ url_for('cart_update') }}">
+  <table>
+    <tr><th>Sản phẩm</th><th>SL</th><th>Thành tiền</th></tr>
+    {% for it in items %}
+    <tr>
+      <td>{{ it.product.name }}</td>
+      <td><input type="number" name="qty_{{ it.product.id }}" value="{{ it.qty }}" min="0"></td>
+      <td>{{ "{:,.0f}".format(it.line) }} đ</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p><b>Tổng: {{ "{:,.0f}".format(total) }} đ</b></p>
+  <button type="submit">Cập nhật</button>
+  <a href="{{ url_for('checkout') }}">Thanh toán</a>
+</form>
+{% endblock %}

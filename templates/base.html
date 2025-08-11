@@ -1,0 +1,25 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Cafe Shop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <header>
+    <h1>Cafe Shop</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Trang chủ</a> |
+      <a href="{{ url_for('cart') }}">Giỏ hàng</a>
+    </nav>
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}<div class="flash">{{ msgs|join(', ') }}</div>{% endif %}
+    {% endwith %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

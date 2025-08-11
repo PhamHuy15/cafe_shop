@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Menu</h2>
+<div class="grid">
+  {% for p in products %}
+  <div class="card">
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.description }}</p>
+    <strong>{{ "{:,.0f}".format(p.price) }} đ</strong><br>
+    <a href="{{ url_for('add_to_cart', pid=p.id) }}">Thêm</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
