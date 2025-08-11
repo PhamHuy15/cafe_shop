@@ -9,7 +9,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-key")
 # PostgreSQL connection string
 DB_URL = os.environ.get(
     "DATABASE_URL",
-    "postgresql+psycopg2://postgres:yourpassword@localhost:5432/cafeshop"
+    "sqlite:///cafeshop.db"
 )
 app.config["SQLALCHEMY_DATABASE_URI"] = DB_URL
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
